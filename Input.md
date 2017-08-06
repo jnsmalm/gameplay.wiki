@@ -32,15 +32,15 @@ The `Mouse` works very similar to the `Keyboard`. It also needs it's `update` me
 // let window = ...
 let mouse = new $.Mouse(window)
 
+// Gets the x, y position of the mouse cursor relative to the window.
+let { x, y } = mouse.position
+
 if (mouse.isButtonDown($.MouseButton.Left)) {
   // Returns 'true' when current state of the button is 'down'.
 }
 if (mouse.isButtonPress($.MouseButton.Right)) {
   // Returns 'true' when current state of the button is 'down' and the previous state was not.
 }
-
-// Gets the x, y position of the mouse cursor relative to the window.
-let { x, y } = mouse.position
 ```
 
 There are different types of modes in which the mouse cursor behaves.

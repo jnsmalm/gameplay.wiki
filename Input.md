@@ -24,9 +24,31 @@ if (keyboard.isKeyPress($.KeyCode.Space)) {
 }
 ```
 
+### Mouse
 
+The `Mouse` works very similar to the `Keyboard`. It also needs it's `update` method to be called every frame and to check the state of the buttons, use `isButtonDown` and `isButtonPress`. To get the position of the mouse cursor relative to the window, use `position`.
 
+```javascript
+// let window = ...
+let mouse = new $.Mouse(window)
 
+if (mouse.isButtonDown($.MouseButton.Left)) {
+  // Returns 'true' when current state of the button is 'down'.
+}
+if (mouse.isButtonPress($.MouseButton.Right)) {
+  // Returns 'true' when current state of the button is 'down' and the previous state was not.
+}
 
+// Gets the x, y position of the mouse cursor relative to the window.
+let { x, y } = mouse.position
+```
 
+There are different types of modes in which the mouse cursor behaves.
+* `Normal` behaves like a standard mouse cursor
+* `Disabled` will hide the mouse cursor, and it's movement is unlimited (which is useful when implementing mouse motion based controls)
+* `Hidden` will hide the mouse cursor when over the window
 
+```javascript
+// Hide the mouse cursor when over the window
+mouse.setMode($.MouseMode.Hidden)
+```

@@ -1,56 +1,33 @@
-The game object makes it easy to quickly create a window and initialize the 
-graphics. It also creates input devices and sets up a game loop, which calls 
-update and draw at specified intervals.
+The `Game` object handles the boilerplate code needed to get the game up and running. It creates a window (needed for drawing graphics) and input devices, and also sets up the game loop which calls `update` and `draw` at specified intervals. The `Game` object has to be initialized with `init` before it can start running the game loop.
 
-```typescript
-import * as $ from "gameplay/lib";
+```javascript
+const $ = require("gameplay/lib")
 
-// Creates a window and initializes the graphics
-$.Game.init();
-$.Game.update = (elapsedTime) => {
-  // Update game here
-}
-$.Game.draw = () => {
-  // Draw game here
-}
-// Starts the game loop which calls draw and update
-$.Game.run();
-```
-
-When initializing the game, you can also specifiy options.
-
-```typescript
 $.Game.init({
-  isFixedTimeStep: true,
-  targetElapsedTime: 1 / 60,
-  escapeKeyAsExit: true,
   window: {
-    height: 720,
-    width: 1280,
-    fullscreen: true,
+    fullscreen: false
   }
 })
 ```
 
-### Time step
+### Game loop
 
-The game object can use two different time steps, fixed-step and variable-step.
-When using the fixed-step, the game tries to call update at the specified
-interval set using targetElapsedTime. When using variable-step, the game calls 
-update as fast as possible.
+> A game loop runs continuously during gameplay. Each turn of the loop, it processes user input without blocking, updates the game state, and renders the game. It tracks the passage of time to control the rate of gameplay.
 
-### Input devices
+The above quote is from gameprogrammingpatterns.com. When using the `Game` object, it controls when the game state is updated and rendered. Use `update` to process user input and control game state changes.
 
-For convenience, keyboard and mouse input devices are available on the game
-object.
-
-```typescript
+```javascript
 $.Game.update = (elapsedTime) => {
-  if ($.Game.keyboard.isKeyDown($.KeyCode.Space)) {
-    // User presses space key
-  }
-  if ($.Game.mouse.isButtonDown($.MouseButton.Left)) {
-    // User presses left button
-  }
+  console.log(`${elapsedTime} number of seconds since last update`)
 }
 ```
+
+When rendering your game, use `draw`.
+
+```javascript
+$.Game.draw = () => {
+  console.log("Draw your game here")
+}
+```
+
+To start running the game loop, use `run()`. When it starts running, `update` and `draw` will be called at specified intervals depending on which time step method is used.

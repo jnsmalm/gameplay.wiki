@@ -44,6 +44,6 @@ To run the above example in Typescript you need to download the [latest version]
 2. Create a new file *box.ts* with the same contents as *box.js*
 3. Change the line `const $ = require("gameplay/lib")`to `import * as $ from "gameplay/lib"`
 4. You will now get all the benefits (like intellisense) from using TypeScript
-5. Open the integrated terminal and type `tsc` (to compile) or `tsc -w` (to compile and continuously check for file changes)
+5. Open the terminal and type `tsc` (to compile) or `tsc -w` (to compile and continuously check for file changes)
 6. TypeScript compiler should now have compiled *box.ts* to *box.js*
 7. Run the script with the Node runtime `% bin/node box.js`

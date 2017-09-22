@@ -1,34 +1,24 @@
-Download the [latest version](https://github.com/jnsmalm/gameplay/releases) of Gameplay.js and extract the files wherever you choose. Create a new file *box.js* in the same folder.
+Download the [latest version](https://github.com/jnsmalm/gameplay/releases/latest) of Gameplay.js and extract the files wherever you choose. Create a new file *box.js* in the same folder.
 
 *box.js*
 
 ```javascript
-// Import everything in the library
 const $ = require("gameplay/lib");
 
-// Create window and setup graphic context
 $.Game.init();
 
 let camera = $.Camera.createDefault($.Game.window);
 let shader = new $.BasicShader();
-
-// Load 3D box from file
-let box = $.Assimp.createModelFromFile($.Assimp.boxFilePath, shader)
+let cube3d = $.Assimp.createModelFromFile($.Assimp.boxFilePath, shader)
 
 $.Game.draw = function() {
-    // Shader needs to be updated with view and projection
     shader.setView(camera.getView());
     shader.setProjection(camera.getProjection());
-
-    box.draw();
+    cube3d.draw();
 };
-
 $.Game.update = function(elapsedTime) {
-    // Rotate the box a bit every step
-    box.transform.localRotation.rotateY(1);
+    cube3d.transform.localRotation.rotateY(1);
 };
-
-// Start running the game loop
 $.Game.run();
 ```
 
